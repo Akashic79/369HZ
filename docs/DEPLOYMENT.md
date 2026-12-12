@@ -35,3 +35,16 @@ The deployer and relayer may be the same wallet for a test demo, but using separ
 
 ## Important
 This repository's current relayer is an application-level relayer. It does not yet implement the Pharos protocol-native sponsored transaction envelope. If the contest judges require proof of the native Pharos feature, that integration must be added and independently verified before submission.
+
+
+## Configure the GitHub Pages frontend
+
+After the relayer is deployed and its `/health` endpoint reports the correct chain and contract addresses:
+
+1. Open `config.js` in the repository.
+2. Set `RELAYER_API_URL` to the public HTTPS origin of your relayer, for example `https://your-service.example.com` (no trailing slash).
+3. Commit and push the change. This URL is public configuration; never place a private key or API secret in `config.js`.
+4. In the relayer host's environment variables, set `ALLOWED_ORIGIN=https://akashic79.github.io`, plus `PHAROS_RPC_URL`, `RELAYER_PRIVATE_KEY`, `SPONSOR_CONTRACT_ADDRESS`, and `DEMO_ACTION_ADDRESS`.
+5. Open the website, connect MetaMask on Atlantic, activate a quota, then submit a demo action. Save both transaction hashes and compare the user's PHRS balance and on-chain remaining quota before and after.
+
+The relayer wallet must be a separate testnet-only account funded with test PHRS. Do not use a wallet holding real assets, and never put its private key in GitHub or the browser.
