@@ -1,39 +1,68 @@
 # 369HZ — Gasless Sponsor
 
-Premium gas sponsorship dashboard for **Pharos Atlantic Testnet**.
+**Activate once. Transact gasless.**
 
-> Activate once. Transact gasless.
+369HZ is a Pharos Atlantic Testnet prototype for reusable gas sponsorship with per-user on-chain quota enforcement.
 
-## Current status
+## Repository status
 
-This first commit is the frontend foundation. It provides a premium responsive dashboard, MetaMask connection, account display, and network detection.
+This repository now contains the first smart-contract foundation and automated tests. It is **not yet a complete or deployed gasless product**: the server-side relayer, frontend EIP-712 signing flow, live testnet deployment and transaction evidence still need to be completed.
 
-**Not implemented yet:** sponsor contract, relayer, signed user-operation flow, quota enforcement, activation transaction, or on-chain proof. The UI intentionally does not claim that gasless sponsorship is already active.
+## Implemented foundation
+
+- `contracts/GaslessQuotaSponsor.sol`: EIP-712 signed activation and sponsored-call authorization, per-user quota, nonce/replay protection, deadlines, target allowlist and on-chain events.
+- `contracts/DemoAction.sol`: allowlisted demo target for recording sponsored actions.
+- `test/GaslessQuotaSponsor.test.cjs`: tests for activation, successful relayed call, replay, exhausted quota, disallowed target and expired authorization.
+- Hardhat deployment configuration for Pharos Atlantic (chain ID 688689).
+- `.env.example` and `.gitignore` to keep secrets out of Git.
+
+## Gas sponsorship model
+
+The current contract design uses an **application-level EOA relayer**: the relayer submits the transaction and pays its gas; the contract verifies the user's EIP-712 authorization and enforces quota on-chain. This demonstrates a sponsored user experience, but it is not the same as Pharos protocol-native Sponsored Transactions, where the original initiator and gas payer are distinct at the protocol layer.
+
+Pharos has publicly announced Sponsored Transactions on testnet. The exact developer transaction envelope / RPC signing interface must be confirmed from the current official developer documentation before claiming native protocol integration. 369HZ will keep this distinction explicit until an end-to-end native sponsored transaction is tested and proven.
 
 ## Network
 
 - Network: Pharos Atlantic Testnet
-- Chain ID: 688689 (hex: `0xa82a1`)
-- Native gas token: PHRS
+- Chain ID: 688689 (`0xa82a1`)
+- Native token: PHRS
+- RPC default: `https://atlantic.dplabs-internal.com`
+- Explorer: `https://atlantic.pharosscan.xyz`
 
-Confirm current RPC and explorer endpoints against official Pharos documentation before deployment.
+The chain ID is corroborated by current network resource listings. Verify RPC and explorer details against Pharos's current developer documentation before deployment.
 
-## Run locally
+## Setup
 
-Open `index.html` in a browser, or serve this directory with any static web server.
+1. Install Node.js 18+.
+2. Run `npm install`.
+3. Copy `.env.example` to `.env`.
+4. Use a **testnet-only** MetaMask account. Export its private key locally into `DEPLOYER_PRIVATE_KEY`; never send it to anyone or commit `.env`.
+5. Fund that test wallet with test PHRS.
+6. Run `npm run compile`.
+7. Run `npm test`.
+8. Run `npm run deploy:atlantic`.
 
-## Architecture roadmap
-
-1. Deploy a sponsor policy contract with per-user limits, nonce/replay protection, expiry, and pause controls.
-2. Implement a relayer service that validates user signatures and policy limits before submitting sponsored transactions.
-3. Keep the sponsor private key only in server-side environment secrets. Never place it in frontend code or GitHub.
-4. Add on-chain transaction receipts and explorer links to the dashboard.
-5. Test quota exhaustion, replay attempts, unauthorized calls, and relayer failure before enabling public use.
-
-## GitHub Pages
-
-Repository Settings → Pages → Deploy from a branch → select `main` and `/ (root)` → Save.
+Deployment prints the sponsor contract, demo target and allowlist transaction hash. Save those public values for the frontend and submission evidence.
 
 ## Security
 
-This is experimental testnet software. Do not use real funds or production private keys. A frontend-only deployment does not provide gas sponsorship; the contract and funded relayer must also be deployed and independently tested.
+Never use a mainnet wallet key. Never paste private keys or seed phrases into chat, GitHub, screenshots or logs. The deployer/relayer account pays gas; the user signs typed data and does not pay for the relayed action. This is experimental testnet software and has not been audited.
+
+## Submission evidence checklist
+
+- [ ] Contract deployment transaction and verified source.
+- [ ] Allowlist transaction.
+- [ ] User activation transaction submitted by relayer.
+- [ ] Successful sponsored action transaction (relayer pays gas).
+- [ ] On-chain remaining quota decreases.
+- [ ] Replay attempt rejected.
+- [ ] Expired signature rejected.
+- [ ] Disallowed target rejected.
+- [ ] Exhausted quota rejected.
+- [ ] If using Pharos-native Sponsored Transactions, proof showing original initiator and separate gas payer.
+- [ ] Short demo recording and X post, if required by the organizer.
+
+## Next phase
+
+Build the server-side relayer endpoint and MetaMask EIP-712 signing UI; then run adversarial tests, deploy to Atlantic and publish transaction proofs.
