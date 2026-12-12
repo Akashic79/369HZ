@@ -1,4 +1,4 @@
-const PHAROS_CHAIN_ID = '0xa82a1'; // 688689
+const PHAROS_CHAIN_ID = '0xa8231'; // 688689
 const $ = (id) => document.getElementById(id);
 let toastTimer;
 function toast(message){const el=$('toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
