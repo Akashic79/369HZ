@@ -2,21 +2,36 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#080b12"><meta name="description" content="369HZ — Gasless sponsorship on Pharos Atlantic Testnet.">
-  <title>369HZ — Gasless Sponsor</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <meta name="theme-color" content="#080b12"><meta name="description" content="369HZ — reusable gas sponsorship on Pharos Atlantic Testnet.">
+  <title>369HZ — Gasless Sponsor</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <header class="topbar"><a class="brand" href="#"><span class="mark">369</span><span>HZ<span class="dot">.</span></span></a><div class="network"><i></i> PHAROS ATLANTIC TESTNET</div><button id="connect" class="connect">Connect wallet</button></header>
 <main>
-<section class="hero"><div class="eyebrow">GASLESS SPONSOR INFRASTRUCTURE</div><h1>Activate once.<br><em>Transact gasless.</em></h1><p class="intro">A reusable gas sponsorship experience, built for Pharos Atlantic Testnet.</p><div class="hero-actions"><button id="heroConnect" class="primary">Connect wallet <span>↗</span></button><a class="text-link" href="#how">How it works <span>↓</span></a></div><div class="hero-glow"></div><div class="orb orb-one"></div><div class="orb orb-two"></div></section>
-<section class="dashboard"><div class="section-head"><div><div class="eyebrow">YOUR SPONSORSHIP</div><h2>Control center</h2></div><span class="status"><i></i> TESTNET PREVIEW</span></div>
-<div class="cards"><article class="panel wallet-panel"><div class="panel-label">CONNECTED WALLET</div><div id="walletAddress" class="big-value">Not connected</div><div id="walletNetwork" class="muted">Connect MetaMask to get started</div><button id="panelConnect" class="secondary">Connect wallet</button></article>
-<article class="panel"><div class="panel-label">SPONSOR STATUS</div><div class="big-value" id="sponsorStatus">Inactive</div><div class="muted">Activation requires a deployed sponsor contract</div><span class="pill neutral">Not activated</span></article>
-<article class="panel"><div class="panel-label">QUOTA REMAINING</div><div class="big-value">—</div><div class="muted">Available after on-chain setup</div><div class="quota"><span></span></div></article></div>
-<div class="notice"><span class="notice-icon">i</span><div><strong>Prototype stage</strong><p>This dashboard currently connects to your wallet and detects the selected network. Sponsorship, quota enforcement and gasless execution will become available after the relayer and smart contracts are deployed and verified.</p></div></div>
+<section class="hero"><div class="eyebrow">GASLESS SPONSOR INFRASTRUCTURE</div><h1>Activate once.<br><em>Transact gasless.</em></h1><p class="intro">A reusable gas sponsorship experience with on-chain quota protection, built for Pharos Atlantic Testnet.</p><div class="hero-actions"><button id="heroConnect" class="primary">Connect wallet <span>↗</span></button><a class="text-link" href="#how">How it works <span>↓</span></a></div><div class="hero-glow"></div><div class="orb orb-one"></div><div class="orb orb-two"></div></section>
+<section class="dashboard"><div class="section-head"><div><div class="eyebrow">YOUR SPONSORSHIP</div><h2>Control center</h2></div><span class="status"><i></i> ATLANTIC TESTNET</span></div>
+<div class="cards">
+<article class="panel wallet-panel"><div class="panel-label">CONNECTED WALLET</div><div id="walletAddress" class="big-value">Not connected</div><div id="walletNetwork" class="muted">Connect MetaMask to get started</div><button id="panelConnect" class="secondary">Connect wallet</button></article>
+<article class="panel"><div class="panel-label">SPONSOR STATUS</div><div class="big-value" id="sponsorStatus">Unknown</div><div id="sponsorHint" class="muted">Connect wallet to read on-chain status</div><span id="statusPill" class="pill neutral">Awaiting wallet</span></article>
+<article class="panel"><div class="panel-label">QUOTA REMAINING</div><div class="big-value" id="quotaRemaining">—</div><div id="quotaHint" class="muted">Your available sponsored actions</div><div class="quota"><span id="quotaBar"></span></div></article>
+</div>
+<div class="action-panel">
+  <div><div class="eyebrow">SPONSOR POLICY</div><h2>Activate your quota</h2><p class="muted">Sign a one-time authorization in MetaMask. The relayer submits it and pays the network gas fee.</p></div>
+  <div class="action-row"><label for="quotaChoice">Sponsored actions</label><select id="quotaChoice"><option value="1">1 action</option><option value="2">2 actions</option><option value="3" selected>3 actions</option></select><button id="activateButton" class="primary">Sign & activate</button></div>
+  <div class="divider"></div>
+  <div><div class="eyebrow">DEMO TRANSACTION</div><h2>Use a sponsored action</h2><p class="muted">Sign the demo action. Your wallet authorizes it; the relayer submits the transaction.</p></div>
+  <div class="action-row"><input id="memoInput" maxlength="31" value="369HZ demo" aria-label="Demo memo"><button id="executeButton" class="primary">Run gasless action</button></div>
+  <div id="activity" class="activity" role="status">Connect your wallet to begin.</div>
+</div>
+<div class="notice"><span class="notice-icon">i</span><div><strong>Testnet prototype</strong><p>Never enter a seed phrase or private key on this page. MetaMask only requests typed-data signatures. The relayer service must be configured and online before sponsored actions can run.</p></div></div>
 </section>
-<section id="how" class="how"><div class="eyebrow">THE FLOW</div><h2>Simple by design.</h2><div class="steps"><div class="step"><b>01</b><h3>Connect</h3><p>Connect your wallet to Pharos Atlantic Testnet.</p></div><div class="step"><b>02</b><h3>Activate</h3><p>Authorize a sponsor policy with a defined quota.</p></div><div class="step"><b>03</b><h3>Transact</h3><p>Submit eligible actions through the relayer without paying gas from your wallet.</p></div></div></section>
-</main><footer><a class="brand" href="#"><span class="mark">369</span><span>HZ<span class="dot">.</span></span></a><span>Built for Pharos Atlantic Testnet · Experimental software</span></footer>
-<div id="toast" role="status" class="toast"></div><script src="app.js"></script></body></html>
+<section id="how" class="how"><div class="eyebrow">THE FLOW</div><h2>Simple by design.</h2><div class="steps"><div class="step"><b>01</b><h3>Connect</h3><p>Connect MetaMask to Pharos Atlantic Testnet.</p></div><div class="step"><b>02</b><h3>Activate</h3><p>Sign a typed-data authorization for your quota once.</p></div><div class="step"><b>03</b><h3>Transact</h3><p>Authorize eligible actions while the relayer submits transactions and pays gas.</p></div></div></section>
+</main>
+<footer><a class="brand" href="#"><span class="mark">369</span><span>HZ<span class="dot">.</span></span></a><span>Built for Pharos Atlantic Testnet · Experimental software</span></footer>
+<div id="toast" role="status" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+<script src="config.js"></script><script src="app.js"></script>
+</body></html>
