@@ -6,11 +6,18 @@
   "scripts": {
     "compile": "hardhat compile",
     "deploy:atlantic": "hardhat run scripts/deploy.cjs --network pharosAtlantic",
-    "test": "hardhat test"
+    "test": "hardhat test",
+    "start:relayer": "node server/relayer.cjs"
   },
   "devDependencies": {
     "@nomicfoundation/hardhat-toolbox": "^5.0.0",
     "dotenv": "^16.4.5",
     "hardhat": "^2.22.17"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0"
   }
 }
