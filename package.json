@@ -1,0 +1,16 @@
+{
+  "name": "369hz-gasless-sponsor",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Reusable gas sponsorship and on-chain quota protection demo for Pharos Atlantic Testnet",
+  "scripts": {
+    "compile": "hardhat compile",
+    "deploy:atlantic": "hardhat run scripts/deploy.cjs --network pharosAtlantic",
+    "test": "hardhat test"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "dotenv": "^16.4.5",
+    "hardhat": "^2.22.17"
+  }
+}
