@@ -63,6 +63,22 @@ Never use a mainnet wallet key. Never paste private keys or seed phrases into ch
 - [ ] If using Pharos-native Sponsored Transactions, proof showing original initiator and separate gas payer.
 - [ ] Short demo recording and X post, if required by the organizer.
 
-## Next phase
+## Relayer API (testnet prototype)
 
-Build the server-side relayer endpoint and MetaMask EIP-712 signing UI; then run adversarial tests, deploy to Atlantic and publish transaction proofs.
+A server-side Express relayer is included at `server/relayer.cjs`:
+
+- `GET /health` — reports network and public contract configuration.
+- `POST /api/activate` — submits a user-signed EIP-712 activation.
+- `POST /api/execute-demo` — submits a user-signed demo action and returns remaining quota.
+
+Configure the server-only variables in `.env` using `.env.example`, then run `npm run start:relayer`. Deploy this service to a server host; GitHub Pages cannot run the relayer. The relayer private key must remain only in the hosting provider's secret environment. CORS and rate limiting are basic safeguards, not a substitute for production security review.
+
+## Remaining work before a valid submission
+
+- [ ] Complete the browser MetaMask EIP-712 signing UI and connect it to the relayer API.
+- [ ] Run `npm install`, `npm run compile`, and `npm test` locally.
+- [ ] Deploy contracts to Atlantic using a testnet-only wallet.
+- [ ] Deploy the relayer to a server host and configure its secrets.
+- [ ] Run activation and demo action from a wallet with no PHRS; confirm the relayer pays gas.
+- [ ] Record transaction hashes, quota before/after, replay rejection and quota-exhaustion rejection.
+- [ ] Verify whether the challenge expects protocol-native Pharos Sponsored Transactions and, if so, implement/test the official transaction envelope before claiming native integration.
