@@ -6,12 +6,13 @@
 
 ## Repository status
 
-This repository now contains the first smart-contract foundation and automated tests. It is **not yet a complete or deployed gasless product**: the server-side relayer, frontend EIP-712 signing flow, live testnet deployment and transaction evidence still need to be completed.
+This repository now contains the first smart-contract foundation and automated tests. The frontend now includes MetaMask EIP-712 activation and demo-action signing. The relayer still must be deployed and configured, and end-to-end Atlantic transaction evidence is not yet recorded.
 
 ## Implemented foundation
 
 - `contracts/GaslessQuotaSponsor.sol`: EIP-712 signed activation and sponsored-call authorization, per-user quota, nonce/replay protection, deadlines, target allowlist and on-chain events.
 - `contracts/DemoAction.sol`: allowlisted demo target for recording sponsored actions.
+- `app.js` + `config.js`: MetaMask EIP-712 signing flow and public relayer URL configuration (the URL is blank until a relayer host is configured).
 - `test/GaslessQuotaSponsor.test.cjs`: tests for activation, successful relayed call, replay, exhausted quota, disallowed target and expired authorization.
 - Hardhat deployment configuration for Pharos Atlantic (chain ID 688689).
 - `.env.example` and `.gitignore` to keep secrets out of Git.
@@ -75,7 +76,8 @@ Configure the server-only variables in `.env` using `.env.example`, then run `np
 
 ## Remaining work before a valid submission
 
-- [ ] Complete the browser MetaMask EIP-712 signing UI and connect it to the relayer API.
+- [x] Add browser MetaMask EIP-712 signing UI and relayer API calls.
+- [ ] Set `RELAYER_API_URL` in `config.js` after deploying the relayer.
 - [ ] Run `npm install`, `npm run compile`, and `npm test` locally.
 - [ ] Deploy contracts to Atlantic using a testnet-only wallet.
 - [ ] Deploy the relayer to a server host and configure its secrets.
